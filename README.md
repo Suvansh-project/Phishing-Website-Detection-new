@@ -1,153 +1,124 @@
-# Phishing Website Detection
+Phishing Website Detection
+A simple machine learning project that checks whether a website URL is legitimate or may be a phishing website.
 
-A machine learning project focused on identifying phishing websites by analyzing suspicious URL patterns and classifying them as either safe or malicious.
+The project includes a trained URL classification model, a Flask backend API, and a React frontend.
 
-## Project Goals
-
-- Detect phishing URLs using a data-driven approach.
-- Build a lightweight URL classification workflow based on text-based features extracted from website addresses.
-- Train and evaluate classification models on a large phishing and legitimate URL dataset.
-- Create a reusable workflow that can be extended for real-world threat detection use cases.
-- Provide an easy-to-follow notebook-based implementation for experimentation and learning.
-
-## Why This Project Matters
-
-Phishing attacks often impersonate legitimate services such as banking, email, and e-commerce platforms to steal sensitive user information. This project helps automate the detection process by examining URL text patterns, domain behavior, and model-based classification to flag risky websites before users interact with them.
-
-## Key Features
-
-- Large-scale phishing URL dataset analysis
-- URL text tokenization and stemming
-- Feature engineering from suspicious URL strings
-- Model training and evaluation using machine learning algorithms
-- Pretrained model artifacts for quick reuse
-- Notebook-based workflow for transparency and experimentation
-
-## Project Structure
-
-```text
+Features
+Checks submitted website URLs
+Uses a machine learning model trained on URL text data
+Provides a simple web interface
+Includes a JSON API for predictions
+Includes a Jupyter Notebook for model training and experimentation
+Technologies Used
+Python
+Flask
+scikit-learn
+pandas
+NumPy
+Jupyter Notebook
+React
+Vite
+TypeScript
+Project Structure
+Text
 Phishing-Website-Detection/
 ├── Dataset/
 │   └── phishing_site_urls.csv
+├── Phishing Frontend/
+│   └── project/
 ├── Phishing Website Detection System.ipynb
+├── app.py
 ├── phishing.pkl
 ├── phishing_mnb.pkl
 ├── vectorizer.pkl
-├── phishing_site_urls.csv.zip
-├── .gitignore
 └── README.md
-```
-
-## Tech Stack Checklist
-
-- [x] Python
-- [x] Jupyter Notebook
-- [x] pandas
-- [x] NumPy
-- [x] scikit-learn
-- [x] NLTK
-- [x] Matplotlib
-- [x] WordCloud
-- [x] Pickle (model serialization)
-- [x] CSV dataset processing
-
-## Installation
-
-1. Clone the repository:
-
-```bash
+How It Works
+The URL is entered in the web interface.
+Flask removes the http://, https://, and www. prefixes.
+The vectorizer converts the URL into a numeric format.
+The machine learning model predicts whether the URL is safe or unsafe.
+The result is displayed on the webpage.
+Prediction Labels
+good or legitimate — likely legitimate website
+bad or phishing — potentially dangerous website
+Installation
+1. Clone the repository
+bash
 git clone https://github.com/VanshikaKotwal/Phishing-Website-Detection.git
 cd Phishing-Website-Detection
-```
-
-2. Create and activate a virtual environment:
-
-```bash
+2. Create a virtual environment
+bash
 python -m venv .venv
-```
+Activate it:
 
-On Windows:
+Windows
 
-```bash
+bash
 .venv\Scripts\activate
-```
+macOS/Linux
 
-On macOS/Linux:
-
-```bash
+bash
 source .venv/bin/activate
-```
+3. Install Python dependencies
+bash
+pip install flask flask-cors pandas numpy scikit-learn nltk matplotlib wordcloud jupyter
+Run the Backend
+From the project root:
 
-3. Install the required dependencies:
+bash
+python app.py
+The Flask server starts at:
+
+Text
+http://localhost:5000
+``>
+
+## Run the Frontend
+
+Open a second terminal:
 
 ```bash
-pip install pandas numpy matplotlib scikit-learn nltk wordcloud jupyter
-```
+cd "Phishing Frontend/project"
+npm install
+npm run dev
+``>
 
-4. Download or confirm the dataset is available in the `Dataset` folder.
-
-5. Open the notebook:
-
-```bash
-jupyter notebook "Phishing Website Detection System.ipynb"
-```
-
-## Usage Example
-
-This project can be used to classify a URL as phishing or legitimate.
-
-```python
-import pickle
-
-# Load trained model and vectorizer
-with open('phishing.pkl', 'rb') as f:
-    model = pickle.load(f)
-
-with open('vectorizer.pkl', 'rb') as f:
-    vectorizer = pickle.load(f)
-
-# Example URL to validate
-url = "https://paypal-security-login.com/account"
-
-# Transform URL into feature vector
-features = vectorizer.transform([url])
-
-# Predict label
-prediction = model.predict(features)[0]
-
-if prediction == 'bad':
-    print("This URL is likely phishing.")
-else:
-    print("This URL appears to be legitimate.")
-```
-
-## Example Output
+Open the frontend URL printed by Vite, usually:
 
 ```text
-This URL is likely phishing.
-```
+http://localhost:5173
+API Usage
+Check a URL
+Endpoint
 
-## Model Workflow
+Text
+POST http://localhost:5000/predict
+Request
 
-The notebook follows this general flow:
+JSON
+{
+  "url": "https://paypal-security-login.com/account"
+}
+Response
 
-1. Load phishing and legitimate URL data
-2. Clean and tokenize URL strings
-3. Stem and normalize text content
-4. Convert text into numeric features
-5. Train a machine learning classifier
-6. Evaluate performance and save model artifacts
+JSON
+{
+  "prediction": "phishing",
+  "message": "Potential Phishing Website"
+}
+Open the Jupyter Notebook
+bash
+jupyter notebook "Phishing Website Detection System.ipynb"
+The notebook contains the complete workflow for:
 
-## Notes
+Loading the dataset
+Cleaning URL values
+Extracting text features
+Training the model
+Saving the trained model files
+Dataset
+The dataset is located at:
 
-- The dataset used in this project is a URL-based phishing detection dataset and is stored in `Dataset/phishing_site_urls.csv`.
-- Pretrained model files such as `phishing.pkl` and `vectorizer.pkl` are included for quick testing and experimentation.
-- The project is ideal for learning how text-based malicious URL detection works in real-world cybersecurity applications.
-
-## License
-
-This project is provided for educational and research purposes. Please check repository usage policies before commercial deployment.
-
-## Contact
-
-For questions or collaboration opportunities, feel free to reach out via the GitHub profile associated with this repository.
+Text
+Dataset/phishing_site_urls.csv
+It contains website URLs labeled as either legitimate or phishing.
