@@ -1,0 +1,4 @@
+/* Global base styles — main styling lives in App.css */
+html {
+  -webkit-text-size-adjust: 100%;
+}
