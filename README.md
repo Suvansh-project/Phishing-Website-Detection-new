@@ -328,7 +328,8 @@ Add screenshots of the implemented interface after running the project.
 
 ### Homepage
 
-<!-- Insert homepage screenshot here -->
+<!-- <img width="953" height="436" alt="Screenshot 2026-12-06 114227" src="https://github.com/user-attachments/assets/2f8326ea-d8f8-4b95-a955-9036780497c1" />
+ -->
 
 ```text
 ![Phishing Website Detection Homepage](screenshots/homepage.png)
@@ -336,10 +337,12 @@ Add screenshots of the implemented interface after running the project.
 
 ### URL Prediction Result
 
-<!-- Insert legitimate or phishing prediction screenshot here -->
+<!-- <img width="933" height="431" alt="Screenshot 2026-12-06 114302" src="https://github.com/user-attachments/assets/d9e7cea3-3337-4b59-b2c4-d08c2eeb5e5c" />
+ -->
 
 ```text
-![Phishing Website Prediction Result](screenshots/prediction-result.png)
+![Phishing Website Prediction Result]<img width="933" height="431" alt="Screenshot 2026-12-06 114302" src="https://github.com/user-attachments/assets/5cffe1de-17d1-411c-a466-f38439fa1549" />
+
 ```
 
 Create a `screenshots` folder in the repository and replace the example paths with the actual image names.
