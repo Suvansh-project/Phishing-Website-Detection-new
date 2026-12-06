@@ -3,6 +3,11 @@
 A machine learning-based web application that analyzes a website URL and predicts whether it is likely legitimate or potentially associated with phishing.
 
 This project combines a React frontend, a Flask REST API, and pretrained scikit-learn model files in a complete end-to-end workflow.
+# Phishing Website Detection System
+
+A machine learning-based web application that analyzes a website URL and predicts whether it is likely legitimate or potentially associated with phishing.
+
+This project combines a React frontend, a Flask REST API, and pretrained scikit-learn model files in a complete end-to-end workflow.
 
 ## Table of Contents
 
@@ -151,9 +156,107 @@ http://localhost:5000/predict
 ```
 
 ## Project Folder Structure
+- URL input field with loading, error and result states
+- React-based single-page web interface
+- Flask backend endpoint for model prediction
+- Cross-origin API support through Flask-CORS
+- Automatic removal of `http://`, `https://` and optional `www.` prefixes
+- Pretrained vectorizer and classification model loading through Pickle
+- Legitimate and potentially phishing result cards
+- Jupyter Notebook for model workflow and experimentation
+- JSON API response for frontend and external applications
+
+## Technology Stack
+
+| Category | Technology | Purpose |
+|---|---|---|
+| Programming Language | Python | Backend and machine learning implementation |
+| Backend Framework | Flask | REST API and web server |
+| Backend Extension | Flask-CORS | Enables frontend-to-backend API requests |
+| Frontend Framework | React.js | Interactive user interface |
+| Frontend Build Tool | Vite | Development server and frontend build process |
+| Frontend Languages | JavaScript, TypeScript, HTML and CSS | UI implementation and application logic |
+| Machine Learning | Scikit-learn | Model and vectorizer support |
+| Data Processing | Pandas and NumPy | Dataset and numerical processing |
+| Model Serialization | Pickle | Loading pretrained `.pkl` files |
+| Experimentation | Jupyter Notebook | Model development and evaluation workflow |
+| Icons | Lucide React | Interface icons |
+
+## Machine Learning Model
+
+The trained model and vectorizer are stored in the repository as serialized Pickle files:
+
+- `phishing.pkl` — pretrained classification model used by `app.py`
+- `vectorizer.pkl` — fitted text vectorizer used to transform URL strings
+- `phishing_mnb.pkl` — an additional trained model included for experimentation
+
+The notebook `Phishing Website Detection System.ipynb` contains the model development workflow. The available backend implementation performs the following prediction steps:
+
+1. Accept the URL submitted by the user.
+2. Remove `http://`, `https://` and an optional `www.` prefix using a regular expression.
+3. Pass the cleaned URL to `vectorizer.pkl` through `transform()`.
+4. Pass the resulting feature vector to `phishing.pkl` through `predict()`.
+5. Interpret the prediction label:
+   - `bad` → potentially phishing
+   - `good` → legitimate
+
+The exact classifier algorithm and evaluation values should be taken from the Jupyter Notebook rather than guessed because the repository does not expose them in the README or application source. The backend only confirms that `phishing.pkl` is loaded and used for prediction.
+
+## Dataset
+
+The project contains the following dataset files:
+
+```text
+Dataset/phishing_site_urls.csv
+phishing_site_urls.csv.zip
+```
+
+The CSV dataset is used as the URL dataset for model training and experimentation. The available project files indicate that each record represents a website URL associated with a class, but the repository does not document the exact column names, number of records or dataset source. A source or quantitative dataset description should be added only after verifying those details from the notebook or dataset file.
+
+## System Architecture
+
+```text
+User
+  │
+  ▼
+React Frontend
+  │  POST /predict with JSON: { "url": "..." }
+  ▼
+Flask Backend API
+  │  Preprocessing and URL cleaning
+  ▼
+Vectorizer (vectorizer.pkl)
+  │  Text-to-numeric feature conversion
+  ▼
+Classification Model (phishing.pkl)
+  │
+  ▼
+Prediction: phishing or legitimate
+  │
+  ▼
+Flask JSON Response
+  │
+  ▼
+React Frontend Result Display
+```
+
+The frontend API endpoint is configured in:
+
+```text
+Phishing Frontend/project/src/api.js
+```
+
+It is currently set to:
+
+```text
+http://localhost:5000/predict
+```
+
+## Project Folder Structure
 
 ```text
 Phishing-Website-Detection/
+├── .ipynb_checkpoints/
 ├── .ipynb_checkpoints/
 ├── Dataset/
 │   └── phishing_site_urls.csv
@@ -183,10 +286,22 @@ Phishing-Website-Detection/
 ├── phishing_site_urls.csv.zip
 ├── frontend-sb1-gj4elict.zip
 ├── package-lock.json
+├── frontend-sb1-gj4elict.zip
+├── package-lock.json
 ├── .gitignore
 └── README.md
 ```
 
+## How to Run the Project
+
+### Prerequisites
+
+- Python 3
+- Node.js and npm
+- VS Code or another code editor
+- Internet access for downloading project dependencies
+
+### 1. Clone the Repository
 ## How to Run the Project
 
 ### Prerequisites
@@ -206,6 +321,9 @@ cd Phishing-Website-Detection
 ### 2. Create and Activate a Python Virtual Environment
 
 **Windows:**
+### 2. Create and Activate a Python Virtual Environment
+
+**Windows:**
 
 ```bash
 python -m venv .venv
@@ -215,6 +333,7 @@ python -m venv .venv
 **macOS/Linux:**
 
 ```bash
+python3 -m venv .venv
 python3 -m venv .venv
 source .venv/bin/activate
 ```
@@ -244,8 +363,49 @@ Keep this terminal running while using the application.
 ### 5. Start the React Frontend
 
 Open **Terminal 2** in VS Code and run:
+### 3. Install the Backend Dependencies
 
 ```bash
+pip install flask flask-cors pandas numpy scikit-learn nltk matplotlib wordcloud jupyter
+```
+
+### 4. Start the Flask Backend
+
+Open **Terminal 1** in VS Code in the project root and run:
+
+```bash
+python app.py
+```
+
+The Flask server runs in debug mode and is available at:
+
+```text
+http://localhost:5000
+```
+
+Keep this terminal running while using the application.
+
+### 5. Start the React Frontend
+
+Open **Terminal 2** in VS Code and run:
+
+```bash
+cd "Phishing Frontend/project"
+npm install
+npm run dev
+```
+
+Vite will display the local frontend address, normally:
+
+```text
+http://localhost:5173
+```
+
+Open that address in a browser. The Flask backend must remain active on port `5000`.
+
+### 6. Optional: Open the Jupyter Notebook
+
+From the project root:
 cd "Phishing Frontend/project"
 npm install
 npm run dev
@@ -356,6 +516,15 @@ Missing URL Error:
 - CORS and API settings are configured for local development unless changed.
 - The repository should include the exact model algorithm and measured performance metrics for formal academic evaluation.
 
+## Author
+
+**Vanshika Kotwal**
+
+GitHub: [https://github.com/VanshikaKotwal](https://github.com/VanshikaKotwal)
+
+## Disclaimer
+
+This project is for educational and academic purposes. A prediction does not guarantee that a website is safe or malicious. Users should verify suspicious links through trusted security tools and remain cautious before entering personal information.
 ## Author
 
 **Vanshika Kotwal**
